@@ -65,7 +65,7 @@ conda = ">=26.1.1"
 conda-index = ">=0.12.1"
 hatchling = ">=1.27"
 pytest = ">=8"
-rattler-build = "0.77.*"
+rattler-build = "0.81.*"
 
 [tool.pixi.target.unix.dependencies]
 ruff = ">=0.12"
@@ -81,7 +81,7 @@ conda = ">=26.9"
 platforms = ["linux-64"]
 
 [tool.pixi.feature.publish.dependencies]
-anaconda-client = "==1.14.1"
+anaconda-client = "==1.16.0"
 python = "3.12.*"
 
 [tool.pixi.environments]

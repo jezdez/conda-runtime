@@ -58,7 +58,7 @@ publish anything.
 ## Create the release
 
 Create an unprefixed tag that exactly matches `runtime-version`, such as
-`26.9.4`.
+`26.11.0`.
 
 The workflow uses the conda-ship action and current release assets from exactly
 0.11.1.
@@ -101,7 +101,7 @@ and the corresponding upgrade instruction.
 ## Windows alpha installations
 
 Existing Windows alpha installations must be replaced with a fresh
-`26.9.4` installation. Move aside the existing executable and managed
+`26.11.0` installation. Move aside the existing executable and managed
 prefix, then run the new installer with a new prefix. Do not reuse the old
 direct-install metadata.
 

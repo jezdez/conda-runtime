@@ -381,6 +381,7 @@ def prepare(args: argparse.Namespace) -> None:
 
     source_gen1 = args.gen1_root.resolve()
     source_gen2 = args.gen2_root.resolve()
+    gen1_packages = selected_packages(source_gen1 / "conda.lock", args.platform)
     gen2_packages = selected_packages(source_gen2 / "conda.lock", args.platform)
 
     channel = work / "channel"
@@ -389,10 +390,11 @@ def prepare(args: argparse.Namespace) -> None:
     gen2 = work / "gen2"
     copy_runtime_root(source_gen1, gen1, channel_uri)
     copy_runtime_root(source_gen2, gen2, channel_uri)
+    # Like conda-forge, keep the gen1 builds that gen1's bootstrap history requests.
     mirror_packages(
         channel,
         channel_uri,
-        gen2_packages,
+        [*gen1_packages, *gen2_packages],
         work / "downloads",
     )
     publish_competing_conda(channel_uri, work / "competing-conda")
@@ -796,8 +798,17 @@ def prove_direct_update(
     ):
         raise RuntimeError("direct update did not install the locked updater version")
 
+    # conda-self 0.4.0 updates plugin dependencies, so its first update can still
+    # move packages the gen1 update kept, and gen1 records name conda-forge
+    # while this proof serves a local channel.
+    update_again = ["self", "update", "--all", "--allow-channel-changes", "--yes"]
+    runtime_run(scenario, update_again)
+    if sha256(scenario.stable) != expected_gen2_sha256:
+        raise RuntimeError("settling update replaced the executable")
+    verify_identity(scenario, gen2.conda)
+
     updated = snapshot(scenario)
-    runtime_run(scenario, ["self", "update", "--all", "--yes"])
+    runtime_run(scenario, update_again)
     require_unchanged(updated, scenario, "repeated update")
 
 
