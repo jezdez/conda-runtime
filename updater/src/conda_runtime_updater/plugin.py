@@ -59,16 +59,20 @@ def pre_solve(
     specs_to_add: frozenset[MatchSpec],
     specs_to_remove: frozenset[MatchSpec],
 ) -> None:
-    """Check and stage an outer update before a matching root solve."""
+    """Pin root solves to the runtime's conda and stage an outer update for a matching one."""
 
     del specs_to_remove
     global _session
 
-    if _session is not None or not should_coordinate(specs_to_add):
+    if _session is not None or not paths_equal(context.target_prefix, context.root_prefix):
         return
 
     runtime = discover_runtime(Path(context.root_prefix))
     if runtime is None:
+        return
+    if not should_coordinate(specs_to_add):
+        # Other root solves, such as plugin updates, can still move conda as a dependency.
+        pin_runtime_conda(runtime.version)
         return
     if context.ignore_pinned:
         raise CondaError(
