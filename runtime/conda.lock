@@ -66,7 +66,7 @@ environments:
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-rattler-solver-26.11.0-pyh5ded981_0.conda
         - conda:
-            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.0-pyh4616a5c_0.conda
+            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.1-pyh4616a5c_0.conda
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-self-0.4.0-pyhd8ed1ab_0.conda
         - conda:
@@ -293,7 +293,7 @@ environments:
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-rattler-solver-26.11.0-pyh5ded981_0.conda
         - conda:
-            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.0-pyh4616a5c_0.conda
+            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.1-pyh4616a5c_0.conda
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-self-0.4.0-pyhd8ed1ab_0.conda
         - conda:
@@ -518,7 +518,7 @@ environments:
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-rattler-solver-26.11.0-pyh5ded981_0.conda
         - conda:
-            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.0-pyh4616a5c_0.conda
+            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.1-pyh4616a5c_0.conda
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-self-0.4.0-pyhd8ed1ab_0.conda
         - conda:
@@ -729,7 +729,7 @@ environments:
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-rattler-solver-26.11.0-pyh5ded981_0.conda
         - conda:
-            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.0-pyh4616a5c_0.conda
+            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.1-pyh4616a5c_0.conda
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-self-0.4.0-pyhd8ed1ab_0.conda
         - conda:
@@ -940,7 +940,7 @@ environments:
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-rattler-solver-26.11.0-pyh5ded981_0.conda
         - conda:
-            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.0-pyh4616a5c_0.conda
+            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.1-pyh4616a5c_0.conda
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-self-0.4.0-pyhd8ed1ab_0.conda
         - conda:
@@ -1151,7 +1151,7 @@ environments:
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-rattler-solver-26.11.0-pyh5ded981_0.conda
         - conda:
-            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.0-pyh4616a5c_0.conda
+            https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.1-pyh4616a5c_0.conda
         - conda:
             https://conda.anaconda.org/conda-forge/noarch/conda-self-0.4.0-pyhd8ed1ab_0.conda
         - conda:
@@ -1646,17 +1646,17 @@ packages:
     conda:
       https://conda.anaconda.org/conda-forge/noarch/conda-rattler-solver-26.11.0-pyh5ded981_0.conda
   - build_number: 0
-    sha256: cfed9a934fd6741ea8056b74dc66399f7c08622c0365d5f6fd7c47d788045ad9
-    md5: 3584e743e045d2933dd5183393394ee0
+    sha256: 9bb15bbe97a839f960001247bae7ced4c5a48859c67b3c70b3b169180097bc19
+    md5: 6006f2330f4955948a4f66b34f4573fc
     license: BSD-3-Clause
-    size: 17116
+    size: 17006
     depends:
       - python >=3.10
       - conda >=26.1.1
       - platformdirs >=3.10.0
       - python
     conda:
-      https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.0-pyh4616a5c_0.conda
+      https://conda.anaconda.org/jezdez/noarch/conda-runtime-updater-0.2.1-pyh4616a5c_0.conda
   - build_number: 0
     sha256: 1fa09af4f2590d54e29407c30d4ff99f0931ed465e9ea57a2e4c0022a2a11fb2
     md5: 5dc459b5ad91a226c766860a66464ea2
