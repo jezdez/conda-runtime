@@ -7,9 +7,13 @@ It has no user-facing subcommand. For root-prefix conda updates, it coordinates
 the stamped outer executable with conda's existing pre-solve and post-command
 hooks. It depends on conda and does not depend on conda-ship.
 
-The pre-solve hook runs only when the target prefix is conda's root prefix and
-the requested specs include `conda`, or when the operation is a root `--all`
-update. Environment updates do not affect the outer executable.
+The pre-solve hook runs only when the target prefix is conda's root prefix.
+It coordinates an outer update when the requested specs include `conda`, or
+when the operation is a root `--all` update. Every other root solve, such as a
+plugin install or `conda self update --plugin`, pins the inner `conda` package
+to the current runtime, because updating a plugin's dependencies could
+otherwise move conda past the outer executable. Environment updates do not
+affect the outer executable.
 
 For a directly managed runtime, the plugin checks and stages the outer update,
 lets conda complete the inner transaction, then applies the staged executable.

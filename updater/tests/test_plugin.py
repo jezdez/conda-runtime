@@ -198,6 +198,45 @@ def test_dry_run_pins_current_runtime_without_helper_or_lock(monkeypatch, tmp_pa
     assert conda_context.pinned_packages == ("python 3.12.*", "conda ==26.5.3")
 
 
+def test_other_root_solves_pin_current_runtime_without_helper_or_lock(
+    monkeypatch, tmp_path, runtime
+):
+    conda_context = context_for(
+        tmp_path,
+        update_modifier=UpdateModifier.UPDATE_DEPS,
+        pinned_packages=("python 3.12.*",),
+    )
+    monkeypatch.setattr(plugin, "context", conda_context)
+    monkeypatch.setattr(plugin, "discover_runtime", lambda _prefix: runtime)
+    monkeypatch.setattr(
+        plugin,
+        "invoke_helper",
+        lambda *_args, **_kwargs: pytest.fail("plugin solve invoked the executable helper"),
+    )
+    monkeypatch.setattr(
+        plugin,
+        "acquire_lock",
+        lambda *_args, **_kwargs: pytest.fail("plugin solve acquired the runtime lock"),
+    )
+
+    plugin.pre_solve(frozenset({MatchSpec("conda-pypi")}), frozenset())
+
+    assert conda_context.pinned_packages == ("python 3.12.*", "conda ==26.5.3")
+    assert plugin._session is None
+
+    env_context = context_for(tmp_path, target_prefix=str(tmp_path / "env"))
+    monkeypatch.setattr(plugin, "context", env_context)
+    monkeypatch.setattr(
+        plugin,
+        "discover_runtime",
+        lambda _prefix: pytest.fail("environment solve read the runtime record"),
+    )
+
+    plugin.pre_solve(frozenset({MatchSpec("conda-pypi")}), frozenset())
+
+    assert env_context.pinned_packages == ()
+
+
 def test_no_pin_fails_before_helper_or_lock(monkeypatch, tmp_path, runtime):
     monkeypatch.setattr(plugin, "context", context_for(tmp_path, ignore_pinned=True))
     monkeypatch.setattr(plugin, "discover_runtime", lambda _prefix: runtime)
