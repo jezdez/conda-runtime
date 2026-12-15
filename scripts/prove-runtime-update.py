@@ -811,6 +811,21 @@ def prove_direct_update(
     runtime_run(scenario, update_again)
     require_unchanged(updated, scenario, "repeated update")
 
+    # A plugin update also updates its dependencies, so without the updater's pin
+    # conda-index would pull in the competing conda build.
+    runtime_run(
+        scenario,
+        [
+            "self",
+            "update",
+            "--plugin",
+            "conda-index",
+            "--allow-channel-changes",
+            "--yes",
+        ],
+    )
+    require_unchanged(updated, scenario, "plugin update")
+
 
 def prove_external_reconciliation(
     scenario: Scenario,
